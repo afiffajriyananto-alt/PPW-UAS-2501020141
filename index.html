@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layanan Laboratorium Komputer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#beranda">Lab Komputer</a>
+      <nav aria-label="Navigasi utama">
+        <a class="aktif" href="#ringkasan">Ringkasan</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#bantuan">Bantuan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="wrap hero-isi">
+        <div>
+          <p class="label">PORTAL PRAKTIKUM</p>
+          <h1>Layanan Laboratorium Komputer</h1>
+          <p class="intro">Temukan jadwal praktikum dan bantuan laboratorium.</p>
+          <a class="btn" href="#layanan">Cari layanan →</a>
+        </div>
+        <img src="images.jpg" alt="Deretan komputer di laboratorium">
+      </div>
+    </section>
+
+    <section id="ringkasan" class="wrap ringkasan">
+      <h2>Ringkasan</h2>
+      <p>Halaman ini membantu mahasiswa melihat jadwal praktikum, mengajukan peminjaman ruang, dan meminta dukungan perangkat lunak.</p>
+    </section>
+
+    <section id="layanan" class="wrap layanan">
+      <h2>Layanan</h2>
+      <div class="alat">
+        <input type="search" id="cari" placeholder="Cari layanan..." aria-label="Cari layanan">
+        <div class="filter" role="group" aria-label="Kategori">
+          <button type="button" data-filter="Semua" aria-pressed="true">Semua</button>
+          <button type="button" data-filter="Akademik" aria-pressed="false">Akademik</button>
+          <button type="button" data-filter="Fasilitas" aria-pressed="false">Fasilitas</button>
+          <button type="button" data-filter="Dukungan" aria-pressed="false">Dukungan</button>
+          <button type="button" id="reset">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="kartu-grid">
+        <article class="kartu" data-kategori="Akademik">
+          <div class="atas"><span class="ikon" aria-hidden="true">📅</span><span class="tag">Akademik</span></div>
+          <h3>Jadwal praktikum</h3>
+          <p>Lihat informasi sesi praktikum yang tersedia.</p>
+        </article>
+        <article class="kartu hijau" data-kategori="Fasilitas">
+          <div class="atas"><span class="ikon" aria-hidden="true">🚪</span><span class="tag">Fasilitas</span></div>
+          <h3>Peminjaman ruang</h3>
+          <p>Pelajari layanan permintaan penggunaan laboratorium.</p>
+        </article>
+        <article class="kartu ungu" data-kategori="Dukungan">
+          <div class="atas"><span class="ikon" aria-hidden="true">💻</span><span class="tag">Dukungan</span></div>
+          <h3>Bantuan perangkat lunak</h3>
+          <p>Cari bantuan penggunaan perangkat lunak praktikum.</p>
+        </article>
+      </div>
+      <p id="kosong" role="status" hidden>Tidak ada layanan yang cocok. Ubah kata kunci atau tekan Reset.</p>
+    </section>
+
+    <section id="jadwal" class="jadwal">
+      <div class="wrap">
+        <h2>Jadwal</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Layanan</th><th scope="col">Hari</th><th scope="col">Waktu</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Konsultasi HTML dan CSS</th><td>Senin</td><td>13.00–15.00</td></tr>
+            <tr><th scope="row">Peminjaman ruang</th><td>Selasa–Kamis</td><td>09.00–15.00</td></tr>
+            <tr><th scope="row">Bantuan perangkat lunak</th><td>Jumat</td><td>09.00–12.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="bantuan" class="wrap bantuan">
+      <div>
+        <h2>Bantuan</h2>
+        <p>Ada pertanyaan seputar praktikum atau penggunaan laboratorium? Kirim permintaan melalui formulir ini.</p>
+      </div>
+      <form id="form" novalidate>
+        <div class="baris">
+          <div>
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" placeholder="Masukkan nama">
+            <small id="e-nama"></small>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="nama@contoh.ac.id">
+            <small id="e-email"></small>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Topik</legend>
+          <div class="topik">
+            <label><input type="radio" name="topik" value="Konsultasi"> Konsultasi</label>
+            <label><input type="radio" name="topik" value="Peminjaman ruang"> Peminjaman ruang</label>
+            <label><input type="radio" name="topik" value="Bantuan perangkat lunak"> Bantuan perangkat lunak</label>
+          </div>
+          <small id="e-topik"></small>
+        </fieldset>
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" rows="3" placeholder="Tulis pesan Anda"></textarea>
+        <small id="e-pesan"></small>
+        <button class="btn" type="submit">Kirim permintaan ➤</button>
+        <p id="sukses" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">🖥 Layanan Laboratorium Komputer. Data simulasi praktikum.</div>
+  </footer>
+</body>
+</html>
